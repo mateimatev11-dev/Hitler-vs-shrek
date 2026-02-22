@@ -1,0 +1,45 @@
+import random
+import time
+
+class Fighter:
+    """Base class for fighters in the game"""
+    def __init__(self, name, health, max_health):
+        self.name = name
+        self.health = health
+        self.max_health = max_health
+        self.is_defending = False
+    
+    def take_damage(self, damage):
+        """Apply damage to the fighter"""
+        if self.is_defending:
+            damage = damage // 2
+        self.health = max(0, self.health - damage)
+        return damage
+    
+    def is_alive(self):
+        """Check if fighter is still alive"""
+        return self.health > 0
+    
+    def heal(self, amount):
+        """Heal the fighter"""
+        old_health = self.health
+        self.health = min(self.max_health, self.health + amount)
+        return self.health - old_health
+
+
+class Hitler(Fighter):
+    """Hitler fighter with unique skills"""
+    def __init__(self):
+        super().__init__("Hitler", 100, 100)
+        self.rage = 0
+        self.max_rage = 100
+    
+    def punch(self):
+        """Basic punch attack"""
+        damage = random.randint(10, 20)
+        self.rage = min(self.max_rage, self.rage + 15)
+        return {
+            "name": "Punch",
+            "damage": damage,
+            "description": f"{self.name} throws a powerful punch dealing {damage} damage!"
+                    }
